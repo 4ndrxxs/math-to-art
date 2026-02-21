@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math to Art — Transform Formulas into 3D Art</title>
+  <meta name="description" content="Transform mathematical formulas into stunning real-time 3D art and animations. Parametric surfaces, strange attractors, fractals, and more." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∿</text></svg>" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header id="header">
+      <div class="logo">
+        <span class="logo-icon">∿</span>
+        <span class="logo-text">math<span class="accent">→</span>art</span>
+      </div>
+      <div class="header-actions">
+        <button id="btn-screenshot" class="icon-btn" title="Save Screenshot">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M3 9h2M19 9h2"/></svg>
+        </button>
+        <button id="btn-record" class="icon-btn" title="Record GIF">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
+        </button>
+        <a href="https://github.com/4ndrxxs/math-to-art" target="_blank" class="icon-btn" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main">
+      <!-- Left Panel: Input -->
+      <aside id="panel">
+        <!-- Visualization Type Selector -->
+        <div class="panel-section">
+          <label class="section-label">Visualization</label>
+          <div id="viz-selector" class="viz-selector">
+            <button class="viz-btn active" data-type="parametric">Parametric</button>
+            <button class="viz-btn" data-type="attractor">Attractor</button>
+            <button class="viz-btn" data-type="polar">Polar</button>
+            <button class="viz-btn" data-type="fourier">Fourier</button>
+            <button class="viz-btn" data-type="fractal">Fractal</button>
+          </div>
+        </div>
+
+        <!-- Formula Input -->
+        <div class="panel-section">
+          <label class="section-label">Formula</label>
+          <div id="formula-inputs"></div>
+          <div id="katex-preview" class="katex-preview"></div>
+        </div>
+
+        <!-- Parameters -->
+        <div class="panel-section">
+          <label class="section-label">Parameters</label>
+          <div id="sliders"></div>
+        </div>
+
+        <!-- Presets -->
+        <div class="panel-section">
+          <label class="section-label">Presets</label>
+          <div id="preset-gallery" class="preset-gallery"></div>
+        </div>
+      </aside>
+
+      <!-- 3D Canvas -->
+      <div id="canvas-container">
+        <canvas id="three-canvas"></canvas>
+        <div id="fps-counter" class="fps-counter"></div>
+      </div>
+    </main>
+
+    <!-- Bottom: Timeline -->
+    <footer id="timeline">
+      <button id="btn-play" class="timeline-btn" title="Play/Pause">
+        <svg id="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+        <svg id="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      </button>
+      <button id="btn-reset" class="timeline-btn" title="Reset">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 1 3 6.7"/><polyline points="3 22 3 16 9 16"/></svg>
+      </button>
+      <input id="timeline-slider" type="range" min="0" max="1000" value="0" class="timeline-slider" />
+      <div class="speed-control">
+        <label>Speed</label>
+        <input id="speed-slider" type="range" min="0.1" max="3" step="0.1" value="1" class="speed-slider" />
+        <span id="speed-value">1.0x</span>
+      </div>
+      <span id="time-display" class="time-display">t = 0.00</span>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "math-to-art",
+  "version": "1.0.0",
+  "description": "Transform mathematical formulas into real-time 3D art & animations",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "math",
+    "3d",
+    "visualization",
+    "threejs",
+    "art",
+    "parametric",
+    "fractal",
+    "attractor"
+  ],
+  "author": "4ndrxxs",
+  "license": "MIT",
+  "dependencies": {
+    "katex": "^0.16.9",
+    "mathjs": "^12.2.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
